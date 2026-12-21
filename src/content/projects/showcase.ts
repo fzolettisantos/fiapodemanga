@@ -25,32 +25,11 @@ export type ShowcaseProject = {
 
 const size = { width: 1600, height: 1568 };
 
+/**
+ * REGRA DE ORDEM: cliente novo entra sempre em primeiro; os atuais descem uma posição.
+ * Só muda essa ordem (destaque de outro cliente) quando a Fiapo de Manga pedir.
+ */
 export const showcase: ShowcaseProject[] = [
-  {
-    slug: "ged-ai",
-    caseSlug: "ged-ai",
-    title: "ged.ai",
-    category: "Plataforma web",
-    services: ["aplicativos-sistemas-plataformas", "product-design-ux-ui", "design-tecnologia-ia"],
-    image: {
-      src: "/images/projetos/ged-ai/capa.webp",
-      alt: "Notebook flutuando sobre fundo azul, exibindo a tela de controle de documentos da plataforma ged.ai.",
-      ...size,
-    },
-  },
-  {
-    slug: "supergasbras-app-revenda",
-    caseSlug: "supergasbras-app-revenda",
-    title: "App de Revenda",
-    client: "Supergasbras",
-    category: "Aplicativo",
-    services: ["aplicativos-sistemas-plataformas", "product-design-ux-ui"],
-    image: {
-      src: "/images/projetos/supergasbras-app-revenda/capa.webp",
-      alt: "Duas telas do aplicativo de revenda da Supergasbras: a tela inicial com campanhas de marketing e portal de compras, e a tela de condições comerciais com preços e descontos.",
-      ...size,
-    },
-  },
   {
     slug: "mk-design",
     caseSlug: "mk-design",
@@ -74,6 +53,31 @@ export const showcase: ShowcaseProject[] = [
     image: {
       src: "/images/projetos/napne/capa.webp",
       alt: "Site do NAPNE em um notebook, com a chamada Venha nos visitar e agende uma avaliação, e a versão para celular com os recursos de acessibilidade.",
+      ...size,
+    },
+  },
+  {
+    slug: "ged-ai",
+    caseSlug: "ged-ai",
+    title: "ged.ai",
+    category: "Plataforma web",
+    services: ["aplicativos-sistemas-plataformas", "product-design-ux-ui", "design-tecnologia-ia"],
+    image: {
+      src: "/images/projetos/ged-ai/capa.webp",
+      alt: "Notebook flutuando sobre fundo azul, exibindo a tela de controle de documentos da plataforma ged.ai.",
+      ...size,
+    },
+  },
+  {
+    slug: "supergasbras-app-revenda",
+    caseSlug: "supergasbras-app-revenda",
+    title: "App de Revenda",
+    client: "Supergasbras",
+    category: "Aplicativo",
+    services: ["aplicativos-sistemas-plataformas", "product-design-ux-ui"],
+    image: {
+      src: "/images/projetos/supergasbras-app-revenda/capa.webp",
+      alt: "Duas telas do aplicativo de revenda da Supergasbras: a tela inicial com campanhas de marketing e portal de compras, e a tela de condições comerciais com preços e descontos.",
       ...size,
     },
   },

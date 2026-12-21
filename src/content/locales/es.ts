@@ -757,6 +757,16 @@ export const es: SiteContent = {
     },
   ],
   showcase: {
+    "mk-design": {
+      title: "Sitio y agendamiento en línea",
+      category: "Sitio y sistema",
+      alt: "Sitio de MK Design en un portátil, con el titular Tu TV en el lugar correcto, y la pantalla de elección de día y hora del agendamiento en un celular.",
+    },
+    "napne": {
+      title: "Sitio institucional accesible",
+      category: "Sitio institucional",
+      alt: "Sitio de NAPNE en un portátil, con el titular Ven a visitarnos y agenda una evaluación, y la versión para celular con los controles de accesibilidad.",
+    },
     "supergasbras-app-revenda": {
       title: "App de Reventa",
       category: "Aplicación",

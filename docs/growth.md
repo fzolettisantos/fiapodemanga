@@ -36,3 +36,12 @@ Variáveis na Vercel (todas **Secret**, só servidor):
 Passos: rode `supabase/migrations/0002_growth_pagespeed.sql`; depois `supabase/cron-growth.sql` (troque o segredo).
 
 Como funciona: o Supabase Cron chama `POST /api/growth/jobs/run` uma vez por dia. A rota enfileira a medição (celular e computador) dos sites sem medição nas últimas 20 h e executa os jobs. Falhas são repetidas até 3 vezes, com espera crescente. O botão "Medir agora" (editor ou dono) faz o mesmo para um site, no máximo a cada 5 minutos.
+
+## Fase 2 (parte 2) — Search Console
+1. Google Cloud (projeto FiapoGrowth): ative a "Google Search Console API"; crie a conta de serviço `fiapo-growth` e baixe a chave JSON.
+2. Search Console → Configurações → Usuários e permissões: adicione o e-mail da conta de serviço com permissão **Restrita**.
+3. Vercel: variável **Secret** `GOOGLE_SERVICE_ACCOUNT_JSON` com o conteúdo do JSON (Production e Preview) e redeploy.
+4. Supabase: rode `supabase/migrations/0003_growth_gsc.sql`.
+5. `/admin/growth`: em "Propriedade do Search Console" digite `sc-domain:seudominio.com.br` (ou a URL com `https://` e `/` no final) e clique em Conectar.
+
+A 1ª sincronização busca 90 dias; as seguintes, 7 dias (o Search Console atrasa 2–3 dias). A rotina diária sincroniza sozinha. O GA4 fica para depois (o site ainda não tem GA e a política de privacidade diz que não há rastreamento).

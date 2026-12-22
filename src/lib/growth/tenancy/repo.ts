@@ -100,3 +100,29 @@ export async function lastJobError(access: TenantAccess): Promise<string | null>
     .order("created_at", { ascending: false }).limit(1);
   return data?.[0]?.last_error ?? null;
 }
+
+export type GscOverview = { clicks: number; impressions: number; ctr: number | null; avgPosition: number | null; lastDate: string | null };
+export type GscQuery = { query: string; clicks: number; impressions: number; ctr: number | null; avgPosition: number | null };
+
+/** Resumo e principais consultas dos últimos 28 dias (funções SQL com RLS de quem chama). */
+export async function gscSummary(access: TenantAccess): Promise<{ overview: GscOverview; queries: GscQuery[] } | null> {
+  if (access.demo) return null;
+  const supabase = await supabaseAuthClient();
+  const [o, q] = await Promise.all([
+    supabase.rpc("gsc_overview", { p_tenant: access.tenant.id, p_days: 28 }),
+    supabase.rpc("gsc_top_queries", { p_tenant: access.tenant.id, p_days: 28, p_limit: 10 }),
+  ]);
+  const row = (o.data as Array<Record<string, unknown>> | null)?.[0];
+  if (!row || !row.last_date) return null; // nenhum dado sincronizado ainda
+  return {
+    overview: {
+      clicks: Number(row.clicks), impressions: Number(row.impressions),
+      ctr: row.ctr === null ? null : Number(row.ctr), avgPosition: row.avg_position === null ? null : Number(row.avg_position),
+      lastDate: String(row.last_date),
+    },
+    queries: ((q.data as Array<Record<string, unknown>> | null) ?? []).map((x) => ({
+      query: String(x.query), clicks: Number(x.clicks), impressions: Number(x.impressions),
+      ctr: x.ctr === null ? null : Number(x.ctr), avgPosition: x.avg_position === null ? null : Number(x.avg_position),
+    })),
+  };
+}

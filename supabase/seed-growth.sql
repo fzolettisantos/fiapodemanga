@@ -11,5 +11,5 @@ with t as (
 )
 insert into tenant_members (tenant_id, user_id, role)
 select t.id, u.id, 'owner' from t, auth.users u
-where lower(u.email) = lower('SEU-EMAIL@exemplo.com')
+where lower(u.email) = lower('francisco.zoletti@gmail.com')
 on conflict (tenant_id, user_id) do update set role = excluded.role;

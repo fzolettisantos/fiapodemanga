@@ -52,7 +52,7 @@ export async function runPsi(url: string, strategy: PsiStrategy, apiKey?: string
   let res: Response;
   try {
     res = await fetchImpl(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${params}`, {
-      signal: AbortSignal.timeout(50_000),
+      signal: AbortSignal.timeout(35_000),
       cache: "no-store",
     });
   } catch {

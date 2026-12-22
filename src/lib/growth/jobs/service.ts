@@ -68,15 +68,15 @@ async function runJob(db: SupabaseClient, job: JobRow): Promise<void> {
 }
 
 /**
- * Executa jobs prontos. Uma medição leva de 10 a 50 s e a função tem 60 s, então só começa
- * outro job se o primeiro terminou rápido (menos de 8 s).
+ * Executa jobs prontos. Uma medição leva de 10 a 35 s e a função tem 60 s, então só começa
+ * outro job se o primeiro terminou em menos de 20 s.
  */
 export async function runDueJobs(): Promise<{ ran: number }> {
   if (!isLiveConfigured()) return { ran: 0 };
   const db = system();
   const started = Date.now();
   let ran = 0;
-  while (ran === 0 || Date.now() - started < 8_000) {
+  while (ran === 0 || Date.now() - started < 20_000) {
     const { data } = await db.rpc("claim_jobs", { n: 1 });
     const job = (data as JobRow[] | null)?.[0];
     if (!job) break;

@@ -54,3 +54,49 @@ export async function listSites(access: TenantAccess): Promise<Site[]> {
     ga4PropertyId: s.ga4_property_id ?? undefined,
   }));
 }
+
+export type PsiRow = {
+  siteId: string;
+  strategy: "mobile" | "desktop";
+  performance: number | null;
+  accessibility: number | null;
+  bestPractices: number | null;
+  seo: number | null;
+  lcpMs: number | null;
+  cls: number | null;
+  fetchedAt: string;
+};
+
+/** Última medição do PageSpeed por site e estratégia (leitura pelo RLS). */
+export async function latestPsi(access: TenantAccess): Promise<PsiRow[]> {
+  if (access.demo) return [];
+  const supabase = await supabaseAuthClient();
+  const { data } = await supabase
+    .from("psi_runs")
+    .select("site_id, strategy, performance, accessibility, best_practices, seo, lcp_ms, cls, fetched_at")
+    .eq("tenant_id", access.tenant.id)
+    .order("fetched_at", { ascending: false })
+    .limit(40);
+  const seen = new Set<string>();
+  const out: PsiRow[] = [];
+  for (const r of data ?? []) {
+    const key = `${r.site_id}:${r.strategy}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      siteId: r.site_id, strategy: r.strategy, performance: r.performance, accessibility: r.accessibility,
+      bestPractices: r.best_practices, seo: r.seo, lcpMs: r.lcp_ms, cls: r.cls === null ? null : Number(r.cls), fetchedAt: r.fetched_at,
+    });
+  }
+  return out;
+}
+
+/** Último erro de job do tenant, para explicar por que ainda não há medição. */
+export async function lastJobError(access: TenantAccess): Promise<string | null> {
+  if (access.demo) return null;
+  const supabase = await supabaseAuthClient();
+  const { data } = await supabase
+    .from("jobs").select("last_error").eq("tenant_id", access.tenant.id).not("last_error", "is", null)
+    .order("created_at", { ascending: false }).limit(1);
+  return data?.[0]?.last_error ?? null;
+}

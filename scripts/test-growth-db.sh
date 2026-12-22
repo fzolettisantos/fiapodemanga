@@ -24,6 +24,9 @@ alter default privileges in schema public grant all on tables to anon, authentic
 create table public.clients (id uuid primary key);
 SQL
 run "$PSQL -d postgres -f $ROOT/supabase/migrations/0001_growth_tenancy.sql"
-# idempotência: roda de novo
+run "$PSQL -d postgres -f $ROOT/supabase/migrations/0002_growth_pagespeed.sql"
+# idempotência: roda tudo de novo
 run "$PSQL -d postgres -f $ROOT/supabase/migrations/0001_growth_tenancy.sql"
+run "$PSQL -d postgres -f $ROOT/supabase/migrations/0002_growth_pagespeed.sql"
 run "$PSQL -d postgres -f $ROOT/supabase/tests/growth-isolation.sql"
+run "$PSQL -d postgres -f $ROOT/supabase/tests/growth-isolation-2.sql"

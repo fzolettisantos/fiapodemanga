@@ -30,7 +30,7 @@ const base = {
 
 const home = ["site-e-servicos.webp", 1176, 764] as const;
 const service = ["servico-sob-orcamento.webp", 1176, 764] as const;
-const wizard = ["agendamento-em-etapas.webp", 596, 765] as const;
+const wizard = ["agendamento-em-etapas.webp", 480, 920] as const;
 const panel = ["painel-do-tecnico.webp", 1176, 764] as const;
 const privacy = ["privacidade-lgpd.webp", 1176, 764] as const;
 const im = (f: readonly [string, number, number], alt: string, caption: string) => shot(f[0], f[1], f[2], alt, caption);
@@ -91,7 +91,7 @@ export const mkDesign: Record<Locale, Project> = {
     images: [
       im(home, "Página inicial da MK Design com a chamada Sua TV no lugar certo, sem complicação, e cartões de serviços.", "Página inicial."),
       im(service, "Página do serviço Instalação de TV na parede, com a lista do que ter à mão ao solicitar e a indicação de valor sob orçamento.", "Serviço sob orçamento."),
-      im(wizard, "Tela do agendamento no celular com os próximos dias, os horários livres da noite e a legenda de horários ocupados e de deslocamento do técnico.", "Escolha de dia e hora."),
+      im(wizard, "Celular exibindo a tela Agendar serviço, com o aviso de modo demonstrativo, o título Escolha o dia e a hora e os próximos dias para escolher.", "Escolha de dia e hora."),
       im(panel, "Painel do técnico com cartões de pedidos de exemplo e botões para confirmar ou recusar.", "Painel do técnico (dados de exemplo)."),
       im(privacy, "Página da política de privacidade da MK Design, com o responsável pelos dados e os dados coletados.", "Política de privacidade."),
     ],
@@ -157,7 +157,7 @@ export const mkDesign: Record<Locale, Project> = {
     images: [
       im(home, "MK Design’s home page with the headline Your TV in the right place, no hassle, and service cards.", "Home page."),
       im(service, "TV wall mounting service page, with the list of what to have at hand when requesting and the quote-based price note.", "Quote-based service."),
-      im(wizard, "Booking screen on a phone with the next days, the free evening slots and the legend for busy slots and technician travel time.", "Choosing day and time."),
+      im(wizard, "Phone showing the Book a service screen, with the demo-mode notice, the heading Choose the day and time and the next days to pick from.", "Choosing day and time."),
       im(panel, "Technician panel with sample request cards and buttons to confirm or refuse.", "Technician panel (sample data)."),
       im(privacy, "MK Design’s privacy policy page, with the data controller and the data collected.", "Privacy policy."),
     ],
@@ -223,7 +223,7 @@ export const mkDesign: Record<Locale, Project> = {
     images: [
       im(home, "Página de inicio de MK Design con el titular Tu TV en el lugar correcto, sin complicaciones, y tarjetas de servicios.", "Página de inicio."),
       im(service, "Página del servicio de instalación de TV en la pared, con la lista de lo que se debe tener a mano y la indicación de valor con presupuesto.", "Servicio con presupuesto."),
-      im(wizard, "Pantalla de agendamiento en el celular con los próximos días, los horarios libres de la noche y la leyenda de horarios ocupados y desplazamiento del técnico.", "Elección de día y hora."),
+      im(wizard, "Celular con la pantalla Agendar servicio, con el aviso de modo demostrativo, el título Elige el día y la hora y los próximos días para elegir.", "Elección de día y hora."),
       im(panel, "Panel del técnico con tarjetas de pedidos de ejemplo y botones para confirmar o rechazar.", "Panel del técnico (datos de ejemplo)."),
       im(privacy, "Página de la política de privacidad de MK Design, con el responsable de los datos y los datos recogidos.", "Política de privacidad."),
     ],

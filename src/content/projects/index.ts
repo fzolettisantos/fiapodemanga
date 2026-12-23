@@ -2,6 +2,8 @@ import type { Project } from "@/types/content";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { gedAi } from "./ged-ai";
 import { supergasbrasAppRevenda } from "./supergasbras-app-revenda";
+import { mkDesign } from "./mk-design";
+import { napne } from "./napne";
 
 /**
  * Cases publicados (página completa em /projetos/<slug>), por idioma.
@@ -18,9 +20,9 @@ import { supergasbrasAppRevenda } from "./supergasbras-app-revenda";
  *  5. Em `showcase.ts`, informe `caseSlug` no item da vitrine para ligar o slide ao case.
  */
 const byLocale: Record<Locale, Project[]> = {
-  pt: [gedAi.pt, supergasbrasAppRevenda.pt],
-  en: [gedAi.en, supergasbrasAppRevenda.en],
-  es: [gedAi.es, supergasbrasAppRevenda.es],
+  pt: [gedAi.pt, supergasbrasAppRevenda.pt, mkDesign.pt, napne.pt],
+  en: [gedAi.en, supergasbrasAppRevenda.en, mkDesign.en, napne.en],
+  es: [gedAi.es, supergasbrasAppRevenda.es, mkDesign.es, napne.es],
 };
 
 export const projects: Project[] = byLocale[defaultLocale];

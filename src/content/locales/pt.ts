@@ -272,6 +272,16 @@ export const pt: SiteContent = {
   services,
   practices: practices as unknown as SiteContent["practices"],
   showcase: {
+    "mk-design": {
+      title: "Site e agendamento online",
+      category: "Site e sistema",
+      alt: "Site da MK Design em um notebook, com a chamada Sua TV no lugar certo, e a tela de escolha de dia e hora do agendamento em um celular.",
+    },
+    "napne": {
+      title: "Site institucional acessível",
+      category: "Site institucional",
+      alt: "Site do NAPNE em um notebook, com a chamada Venha nos visitar e agende uma avaliação, e a versão para celular com os recursos de acessibilidade.",
+    },
     "supergasbras-app-revenda": {
       title: "App de Revenda",
       category: "Aplicativo",

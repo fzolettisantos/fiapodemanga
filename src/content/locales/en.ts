@@ -757,6 +757,16 @@ export const en: SiteContent = {
     },
   ],
   showcase: {
+    "mk-design": {
+      title: "Website and online booking",
+      category: "Website and system",
+      alt: "MK Design’s website on a laptop, with the headline Your TV in the right place, and the booking screen for choosing a day and time on a phone.",
+    },
+    "napne": {
+      title: "Accessible institutional website",
+      category: "Institutional website",
+      alt: "NAPNE’s website on a laptop, with the headline Come visit us and book an assessment, and the phone version with the accessibility controls.",
+    },
     "supergasbras-app-revenda": {
       title: "Reseller App",
       category: "App",

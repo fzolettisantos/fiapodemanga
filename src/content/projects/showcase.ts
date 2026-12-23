@@ -25,7 +25,37 @@ export type ShowcaseProject = {
 
 const size = { width: 1600, height: 1568 };
 
+/**
+ * REGRA DE ORDEM: cliente novo entra sempre em primeiro; os atuais descem uma posição.
+ * Só muda essa ordem (destaque de outro cliente) quando a Fiapo de Manga pedir.
+ */
 export const showcase: ShowcaseProject[] = [
+  {
+    slug: "mk-design",
+    caseSlug: "mk-design",
+    title: "Site e agendamento online",
+    client: "MK Design",
+    category: "Site e sistema",
+    services: ["aplicativos-sistemas-plataformas", "criacao-de-sites"],
+    image: {
+      src: "/images/projetos/mk-design/capa.webp",
+      alt: "Site da MK Design em um notebook, com a chamada Sua TV no lugar certo, e a tela de escolha de dia e hora do agendamento em um celular.",
+      ...size,
+    },
+  },
+  {
+    slug: "napne",
+    caseSlug: "napne",
+    title: "Site institucional acessível",
+    client: "NAPNE",
+    category: "Site institucional",
+    services: ["criacao-de-sites", "product-design-ux-ui"],
+    image: {
+      src: "/images/projetos/napne/capa.webp",
+      alt: "Site do NAPNE em um notebook, com a chamada Venha nos visitar e agende uma avaliação, e a versão para celular com os recursos de acessibilidade.",
+      ...size,
+    },
+  },
   {
     slug: "ged-ai",
     caseSlug: "ged-ai",
